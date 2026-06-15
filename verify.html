@@ -415,11 +415,62 @@
 
     <script>
         const employeeDatabase = {
+            // EXECUTIVE BOARD
             "NGL-FND-001": { name: "Syed Raihaan", designation: "Founder & Proprietor / CTO", department: "Founder Office", issueDate: "Dec-25" },
             "NGL-CORE-001": { name: "Harisakthi", designation: "CEO", department: "Executive Board", issueDate: "Dec-25" },
             "NGL-CORE-002": { name: "Sheik Nifla", designation: "CDCO", department: "Executive Board", issueDate: "Feb-26" },
             "NGL-CORE-003": { name: "Santha Kumar", designation: "CMA", department: "Executive Board", issueDate: "Dec-25" },
-            "NGL-CORE-004": { name: "Tamilselvan", designation: "CFO", department: "Finance Team", issueDate: "Feb-26" }
+            "NGL-CORE-004": { name: "Tamilselvan", designation: "CFO", department: "Finance Team", issueDate: "Feb-26" },
+
+            // CORE TEAM
+            "NGL-TECH-001": { name: "Arumugapandi", designation: "Technical Lead", department: "Technical Team", issueDate: "15-Dec-25" },
+            "NGL-MKT-001": { name: "Priyan", designation: "Digital Marketing Associate", department: "Marketing Team", issueDate: "15-Dec-25" },
+            "NGL-SPN-001": { name: "Pradeesh", designation: "Sponsor & Partner Relations Manager", department: "Sponsorship Team", issueDate: "Mar-26" },
+            "NGL-MKT-002": { name: "Sashvini", designation: "Digital Media Associate", department: "Marketing Team", issueDate: "14-Mar-26" },
+
+            // INTERNS
+            "NGL-INT-001": { name: "Deesh Kannan", designation: "Cybersecurity Intern", department: "Research Team", issueDate: "16 June 2026" },
+            "NGL-INT-002": { name: "Sathiya Seelan", designation: "Cybersecurity Intern", department: "Operations Team", issueDate: "16 June 2026" },
+            "NGL-INT-003": { name: "Swetha", designation: "Cybersecurity Intern", department: "Testing Team", issueDate: "16 June 2026" },
+            "NGL-INT-004": { name: "Hithesh", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-005": { name: "Karthikeyan", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-006": { name: "Kavin", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-007": { name: "Ramya", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-008": { name: "Karthikeyan", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-009": { name: "Poorna Devi", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-010": { name: "Keerthika", designation: "Cybersecurity Intern", department: "Testing Team", issueDate: "16 June 2026" },
+            "NGL-INT-011": { name: "Lavanya", designation: "Cybersecurity Intern", department: "Testing Team", issueDate: "16 June 2026" },
+            "NGL-INT-012": { name: "Mohammad Aedil", designation: "Cybersecurity Intern", department: "Testing Team", issueDate: "16 June 2026" },
+            "NGL-INT-013": { name: "Kiruba Sree", designation: "Cybersecurity Intern", department: "Registration Team", issueDate: "16 June 2026" },
+            "NGL-INT-014": { name: "Abi Sankari", designation: "Cybersecurity Intern", department: "Registration Team", issueDate: "16 June 2026" },
+            "NGL-INT-015": { name: "Jenisha", designation: "Cybersecurity Intern", department: "Registration Team", issueDate: "16 June 2026" },
+            "NGL-INT-016": { name: "Suja", designation: "Cybersecurity Intern", department: "Registration Team", issueDate: "16 June 2026" },
+            "NGL-INT-017": { name: "Barath", designation: "Cybersecurity Intern", department: "Sponsorship Team", issueDate: "16 June 2026" },
+            "NGL-INT-018": { name: "Yogeshwaran", designation: "Cybersecurity Intern", department: "Financial Team", issueDate: "16 June 2026" },
+            "NGL-INT-020": { name: "Arun Kumar", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-021": { name: "Mithun", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-022": { name: "Mithun Kumar", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-023": { name: "Sunil Kumar", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-024": { name: "Tamil", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-025": { name: "Kishore", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" },
+            "NGL-INT-026": { name: "Nirmala", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" },
+            "NGL-INT-027": { name: "Praveen Kumar", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" },
+            "NGL-INT-028": { name: "Divya Dharshini", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" },
+            "NGL-INT-029": { name: "Abdul Basith", designation: "Cybersecurity Intern", department: "Marketing & Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-030": { name: "Ishani", designation: "Cybersecurity Intern", department: "Technical Team", issueDate: "16 June 2026" },
+            "NGL-INT-031": { name: "Kiruthick", designation: "Cybersecurity Intern", department: "Documentation & Compliance Team", issueDate: "16 June 2026" },
+            "NGL-INT-032": { name: "Karthick", designation: "Cybersecurity Intern", department: "Operations & Volunteering Team", issueDate: "16 June 2026" },
+            "NGL-INT-033": { name: "Karthi Keyan K", designation: "Cybersecurity Intern", department: "Research Team", issueDate: "16 June 2026" },
+            "NGL-INT-034": { name: "Rithik Anand", designation: "Cybersecurity Intern", department: "Operations Team", issueDate: "16 June 2026" },
+            "NGL-INT-035": { name: "Dhivakar", designation: "Cybersecurity Intern", department: "Documentation & Compliance Team", issueDate: "16 June 2026" },
+            "NGL-INT-036": { name: "Thouheeth", designation: "Cybersecurity Intern", department: "Volunteering Team", issueDate: "16 June 2026" },
+            "NGL-INT-037": { name: "Rithika", designation: "Cybersecurity Intern", department: "Documentation & Compliance Team", issueDate: "16 June 2026" },
+            "NGL-INT-038": { name: "Sathiya", designation: "Cybersecurity Intern", department: "Documentation & Compliance Team", issueDate: "16 June 2026" },
+            "NGL-INT-039": { name: "Yogeshwara", designation: "Cybersecurity Intern", department: "Financial Team", issueDate: "16 June 2026" },
+            "NGL-INT-040": { name: "Tharun", designation: "Cybersecurity Intern", department: "Sponsorship Team", issueDate: "16 June 2026" },
+            "NGL-INT-041": { name: "Pradeep", designation: "Cybersecurity Intern", department: "Outreach Team", issueDate: "16 June 2026" },
+            "NGL-INT-042": { name: "Barath", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" },
+            "NGL-INT-043": { name: "Dharanish", designation: "Cybersecurity Intern", department: "Design & Media Team", issueDate: "16 June 2026" }
         };
 
         function verifyIdentity() {
