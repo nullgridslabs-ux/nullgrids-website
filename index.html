@@ -258,6 +258,62 @@
             border-color: rgba(168, 85, 247, 0.8);
             box-shadow: inset 0 0 15px rgba(168, 85, 247, 0.2);
         }
+
+        /* Pulsing Glow Effect for Badges and highlights */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.2); }
+            50% { box-shadow: 0 0 24px rgba(168, 85, 247, 0.5); border-color: rgba(168, 85, 247, 0.7); }
+        }
+        .pulse-glow-border {
+            animation: pulseGlow 3s infinite;
+        }
+
+        /* Tactical Node pulse */
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.5)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.9)); }
+        }
+        .node-pulse {
+            animation: nodePulse 2.5s infinite ease-in-out;
+        }
+
+        /* Connection line animation */
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -40;
+            }
+        }
+        .dash-line {
+            stroke-dasharray: 8, 4;
+            animation: dash 2s linear infinite;
+        }
+
+        /* Tech Header styling */
+        .tech-gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #A855F7 50%, #C084FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glow effects */
+        .pro-glow {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Hover animations */
+        .hover-scale {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-scale:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .terminal-text::before {
+            content: "> ";
+            color: #A855F7;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-custom-primary selection:text-white relative">
@@ -277,16 +333,24 @@
                 <span class="font-tech text-2xl font-bold tracking-widest text-white group-hover:text-custom-primaryGlow transition-colors">NULLGRIDS</span>
             </a>
             
-            <div class="hidden lg:flex items-center gap-8 text-sm font-tech tracking-wide text-custom-gray">
+            <div class="hidden lg:flex items-center gap-5 text-[11px] font-tech tracking-wider text-custom-gray">
                 <a href="#about" class="hover:text-custom-primary transition-colors uppercase">About</a>
                 <a href="#initiatives" class="hover:text-custom-primary transition-colors uppercase">Initiatives</a>
-                <a href="https://blackcipher.nullgridslabs.dpdns.org" target="_blank" rel="noopener noreferrer" class="hover:text-custom-primary transition-colors uppercase flex items-center gap-1"><i class="ph-fill ph-target text-custom-primary"></i> NCWC '26</a>
                 <a href="#services" class="hover:text-custom-primary transition-colors uppercase">Services</a>
+                <a href="#products" class="hover:text-custom-primary transition-colors uppercase">Products</a>
+                <a href="#pricing" class="hover:text-custom-primary transition-colors uppercase">Pricing</a>
+                <a href="#team" class="hover:text-custom-primary transition-colors uppercase">Team</a>
+                <a href="#ecosystem" class="hover:text-custom-primary transition-colors uppercase">Ecosystem</a>
+                <a href="#research" class="hover:text-custom-primary transition-colors uppercase">Research</a>
                 <a href="#faq" class="hover:text-custom-primary transition-colors uppercase">FAQ</a>
-                <a href="#sponsors" class="hover:text-custom-primary transition-colors uppercase">Sponsors</a>
-                <a href="ecosystem.html" target="_blank" class="hover:text-custom-primary transition-colors uppercase flex items-center gap-1"><i class="ph ph-tree-structure text-custom-primary"></i> Map</a>
-                <a href="verify.html" class="hover:text-custom-primary transition-colors uppercase flex items-center gap-1"><i class="ph ph-shield-check text-custom-primary"></i> Verify ID</a>
-                <a href="apply.html" class="px-5 py-2 bg-custom-primary/10 border border-custom-primary text-custom-primary hover:bg-custom-primary hover:text-white transition-all uppercase shadow-[0_0_15px_rgba(168,85,247,0.2)] hover:shadow-[0_0_20px_rgba(168,85,247,0.5)]">Join Ecosystem</a>
+                <a href="#contact" class="hover:text-custom-primary transition-colors uppercase">Contact</a>
+                <a href="#careers" class="hover:text-custom-primary transition-colors uppercase">Careers</a>
+                
+                <div class="h-4 w-[1px] bg-custom-primary/30 mx-1"></div>
+                
+                <a href="verify.html" class="hover:text-custom-primary transition-colors uppercase flex items-center gap-1"><i class="ph ph-shield-check text-custom-primary text-sm"></i> Verify ID</a>
+                <a href="ecosystem.html" target="_blank" class="hover:text-custom-primary transition-colors uppercase flex items-center gap-1"><i class="ph ph-tree-structure text-custom-primary text-sm"></i> Map</a>
+                <a href="apply.html" class="px-3 py-1.5 bg-custom-primary/10 border border-custom-primary text-custom-primary hover:bg-custom-primary hover:text-white transition-all uppercase shadow-[0_0_15px_rgba(168,85,247,0.2)] hover:shadow-[0_0_20px_rgba(168,85,247,0.5)]">Join Ecosystem</a>
             </div>
             
             <button id="mobile-menu-btn" class="lg:hidden text-2xl text-custom-primary p-2" aria-label="Toggle menu">
@@ -299,13 +363,19 @@
             <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4 font-tech tracking-wide text-sm">
                 <a href="#about" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">About</a>
                 <a href="#initiatives" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Initiatives</a>
-                <a href="https://blackcipher.nullgridslabs.dpdns.org" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10 flex items-center gap-2"><i class="ph-fill ph-target text-custom-primary"></i> NCWC '26</a>
                 <a href="#services" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Services</a>
+                <a href="#products" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Products</a>
+                <a href="#pricing" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Pricing</a>
+                <a href="#team" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Team</a>
+                <a href="#ecosystem" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Ecosystem</a>
+                <a href="#research" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Research</a>
                 <a href="#faq" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">FAQ</a>
-                <a href="#sponsors" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Sponsors</a>
-                <a href="ecosystem.html" target="_blank" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10 flex items-center gap-2"><i class="ph ph-tree-structure text-custom-primary"></i> Ecosystem Map</a>
-                <a href="verify.html" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10 flex items-center gap-2"><i class="ph ph-shield-check text-custom-primary"></i> Verify ID</a>
-                <a href="https://blackcipher.nullgridslabs.dpdns.org/" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="text-custom-primaryGlow hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10 flex items-center gap-2"><i class="ph ph-terminal-window"></i> CTF Platform</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Contact</a>
+                <a href="#careers" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase py-2 border-b border-custom-primary/10">Careers</a>
+                <div class="flex gap-4 py-2 border-b border-custom-primary/10">
+                    <a href="verify.html" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase flex items-center gap-1 text-xs"><i class="ph ph-shield-check text-custom-primary"></i> Verify ID</a>
+                    <a href="ecosystem.html" target="_blank" onclick="closeMobileMenu()" class="text-custom-gray hover:text-custom-primary transition-colors uppercase flex items-center gap-1 text-xs"><i class="ph ph-tree-structure text-custom-primary"></i> Map</a>
+                </div>
                 <a href="apply.html" class="mt-2 px-5 py-3 bg-custom-primary text-white hover:bg-purple-400 transition-all uppercase text-center shadow-[0_0_15px_rgba(168,85,247,0.3)]">Join Ecosystem</a>
             </div>
         </div>
@@ -316,55 +386,54 @@
         <!-- Hero depth gradient overlay -->
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(168,85,247,0.12),transparent_70%)] pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded border border-custom-primary/30 bg-custom-primary/10 text-custom-primaryGlow text-xs font-tech tracking-widest uppercase mb-8 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded border border-custom-primary/40 bg-custom-primary/10 text-custom-primaryGlow text-xs font-tech tracking-widest uppercase mb-8 reveal">
                 <span class="w-2 h-2 rounded-full bg-custom-primary animate-pulse"></span>
-                BLACK CIPHER REGISTRATIONS ARE OPEN! GRAB YOUR SEAT FOR TAMIL NADU'S FIRST ATTACK-DEFENSE CYBER WARFARE
+                SECURE. DETECT. DEFEND.
             </div>
             
             <h1 class="text-5xl md:text-7xl lg:text-8xl font-tech font-bold tracking-tight mb-6 reveal delay-100 text-white">
-                BUILDING THE <br/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-custom-primary to-purple-400 text-glow">FUTURE CYBERSECURITY</span><br/>
-                ECOSYSTEM
+                BUILDING THE FUTURE OF <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-custom-primary to-purple-400 text-glow">CYBERSECURITY</span><br/>
+                THROUGH INNOVATION &amp; RESEARCH
             </h1>
             
-            <p class="max-w-2xl mx-auto text-custom-gray text-lg md:text-xl mb-10 reveal delay-200">
-                A student-led initiative focused on practical learning, cyber infrastructure, awareness, and operational cybersecurity experiences. Bridging the gap between theory and tactical execution.
+            <p class="max-w-3xl mx-auto text-custom-gray text-lg md:text-xl mb-10 reveal delay-200 leading-relaxed">
+                NULLGRIDS LABS is a cybersecurity company dedicated to protecting organizations from evolving cyber threats through offensive security, digital forensics, incident response, managed security services, security consulting, and advanced cybersecurity training.
             </p>
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal delay-200">
-                <a href="#initiatives" class="w-full sm:w-auto px-8 py-4 bg-custom-primary text-white font-tech font-bold uppercase tracking-widest hover:bg-purple-400 transition-colors cyber-border relative group shadow-[0_0_20px_rgba(168,85,247,0.4)]">
-                    <span class="relative z-10 flex items-center justify-center gap-2">Explore NULLGRIDS <i class="ph ph-arrow-right"></i></span>
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-custom-primary text-white font-tech font-bold uppercase tracking-widest hover:bg-purple-400 transition-colors cyber-border relative group shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                    <span class="relative z-10 flex items-center justify-center gap-2">Explore Services <i class="ph ph-arrow-right"></i></span>
                 </a>
-                <a href="#operation-black-cipher" class="w-full sm:w-auto px-8 py-4 border border-custom-primary/50 text-white font-tech font-bold uppercase tracking-widest hover:bg-custom-primary/10 transition-colors flex items-center justify-center gap-2">
-                    <i class="ph ph-crosshair"></i> View Operations
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 border border-custom-primary/50 text-white font-tech font-bold uppercase tracking-widest hover:bg-custom-primary/10 transition-colors flex items-center justify-center gap-2">
+                    <i class="ph ph-envelope-simple"></i> Contact Us
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 2. ABOUT NULLGRIDS -->
+    <!-- 2. ABOUT NULLGRIDS / WHO WE ARE -->
     <section id="about" class="py-24 relative z-10 border-t border-custom-primary/20 bg-custom-surface/50">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
                 <div class="reveal">
-                    <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">01 // Identity</h2>
-                    <h3 class="text-4xl md:text-5xl font-tech font-bold mb-6 text-white">MORE THAN JUST <br><span class="text-custom-primary">A COURSE PLATFORM</span></h3>
-                    <p class="text-custom-gray mb-6 text-lg">
-                        NULLGRIDS is an advanced, student-led cybersecurity initiative. We are not just another workshop host or basic training center; we are building a comprehensive technical ecosystem.
+                    <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">01 // Who We Are</h2>
+                    <h3 class="text-4xl md:text-5xl font-tech font-bold mb-6 text-white">CYBERSECURITY BUILT FOR <br><span class="text-custom-primary">THE REAL WORLD</span></h3>
+                    <p class="text-custom-gray mb-6 text-lg leading-relaxed">
+                        At NULLGRIDS LABS, we combine technical expertise with real-world experience to help organizations strengthen their security posture.
                     </p>
-                    <p class="text-custom-gray mb-8 text-lg">
-                        Our vision integrates practical cybersecurity learning, institutional cyber awareness, technical ecosystem development, and real-world operational exposure to forge the next generation of defenders.
-                    </p>
+                    <p class="text-custom-gray mb-6 text-sm font-mono uppercase tracking-wider text-custom-primaryGlow">Our work spans across multi-disciplinary security domains:</p>
                     
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="border-l-2 border-custom-primary pl-4 bg-gradient-to-r from-custom-primary/5 to-transparent py-2">
-                            <h4 class="font-tech text-xl text-white mb-2">Our Mission</h4>
-                            <p class="text-sm text-custom-gray">To provide accessible, high-grade operational cyber experiences and infrastructure to students worldwide.</p>
-                        </div>
-                        <div class="border-l-2 border-custom-primary pl-4 bg-gradient-to-r from-custom-primary/5 to-transparent py-2">
-                            <h4 class="font-tech text-xl text-white mb-2">Our Philosophy</h4>
-                            <p class="text-sm text-custom-gray">Defense through practical application, tactical ecosystem building, and professional maturity.</p>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-tech">
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-shield text-custom-primary"></i> Offensive Security</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-custom-primary"></i> Digital Forensics</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-siren text-custom-primary"></i> Incident Response</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-desktop text-custom-primary"></i> SOC Operations</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-radar text-custom-primary"></i> Detection Eng.</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-crosshair text-custom-primary"></i> Threat Hunting</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-student text-custom-primary"></i> Security Awareness</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2"><i class="ph-bold ph-flask text-custom-primary"></i> Cyber Research</div>
+                        <div class="px-3 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-white flex items-center gap-2 sm:col-span-1"><i class="ph-bold ph-buildings text-custom-primary"></i> Enterprise Consulting</div>
                     </div>
                 </div>
                 
@@ -375,9 +444,39 @@
                         <div class="w-16 h-16 rounded-full bg-custom-primary/20 flex items-center justify-center mb-4 border border-custom-primary/30 group-hover:scale-110 transition-transform">
                             <i class="ph-bold ph-tree-structure text-3xl text-custom-primary group-hover:text-white transition-colors"></i>
                         </div>
-                        <p class="font-tech tracking-widest text-custom-primaryGlow text-sm font-bold bg-black/50 px-4 py-2 rounded border border-custom-primary/20">ECOSYSTEM VISUALIZATION</p>
+                        <p class="font-tech tracking-widest text-custom-primaryGlow text-sm font-bold bg-black/50 px-4 py-2 rounded border border-custom-primary/20">EXPLORE ECOSYSTEM TOPOLOGY</p>
                     </div>
                 </a>
+            </div>
+
+            <!-- Why Choose Us Grid -->
+            <div class="pt-12 border-t border-custom-primary/20">
+                <div class="text-center mb-12">
+                    <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">Trust Signals</h2>
+                    <h3 class="text-3xl md:text-4xl font-tech font-bold text-white">WHY CHOOSE NULLGRIDS LABS</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                        <i class="ph-bold ph-user-check text-3xl text-custom-primary mb-3"></i>
+                        <h4 class="font-tech font-bold text-white text-lg mb-1">Experienced Professionals</h4>
+                        <p class="text-xs text-custom-gray">Hands-on practitioners with battle-tested experience in real-world defensive &amp; offensive security.</p>
+                    </div>
+                    <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                        <i class="ph-bold ph-check-square-offset text-3xl text-custom-primary mb-3"></i>
+                        <h4 class="font-tech font-bold text-white text-lg mb-1">Industry Best Practices</h4>
+                        <p class="text-xs text-custom-gray">Aligned with MITRE ATT&amp;CK, ISO 27001, OWASP, and global cybersecurity frameworks.</p>
+                    </div>
+                    <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                        <i class="ph-bold ph-brain text-3xl text-custom-primary mb-3"></i>
+                        <h4 class="font-tech font-bold text-white text-lg mb-1">Research-Driven Solutions</h4>
+                        <p class="text-xs text-custom-gray">Continuous R&amp;D in threat intel, AI security, malware analysis, and detection engineering.</p>
+                    </div>
+                    <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                        <i class="ph-bold ph-clipboard-text text-3xl text-custom-primary mb-3"></i>
+                        <h4 class="font-tech font-bold text-white text-lg mb-1">Transparent Reporting</h4>
+                        <p class="text-xs text-custom-gray">Clear, actionable remediation steps and risk metrics tailored for both technical teams and executives.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -393,12 +492,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Initiative 1 -->
                 <div class="glass-panel p-8 group reveal cyber-border">
-                    <div class="text-xs font-tech text-red-400 tracking-widest mb-4 flex items-center gap-2 bg-red-400/10 inline-flex px-2 py-1 rounded border border-red-400/20">
-                        <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse shadow-[0_0_5px_#ef4444]"></span> ACTIVE // PRIORITY
+                    <div class="text-xs font-tech text-gray-400 tracking-widest mb-4 flex items-center gap-2 bg-gray-400/10 inline-flex px-2 py-1 rounded border border-gray-400/20">
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span> CLOSED // CONCLUDED
                     </div>
                     <h4 class="text-xl font-tech font-bold text-white mb-3">Operation BLACK CIPHER</h4>
-                    <p class="text-sm text-custom-gray mb-4">The National Cyber Warfare Championship. A narrative-driven attack-defense CTF environment simulating real-world threat scenarios.</p>
-                    <div class="text-xs text-custom-primaryGlow font-tech">OBJ: Tactical evaluation & simulation</div>
+                    <p class="text-sm text-custom-gray mb-4">The National Cyber Warfare Championship. A narrative-driven attack-defense CTF environment simulating real-world threat scenarios. <span class="text-gray-500 italic">Registrations closed.</span></p>
+                    <div class="text-xs text-gray-500 font-tech">OBJ: Tactical evaluation & simulation</div>
                 </div>
 
                 <!-- Initiative 2 -->
@@ -452,11 +551,14 @@
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="flex flex-col lg:flex-row gap-16 items-center">
                 <div class="w-full lg:w-1/2 reveal">
-                    <div class="inline-block border border-custom-primary/50 bg-custom-primary/10 text-custom-primary px-4 py-1 text-sm font-tech tracking-widest mb-6 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
-                        CLASSIFIED SIMULATION // 2026
+                    <div class="inline-block border border-gray-600/50 bg-gray-700/20 text-gray-400 px-4 py-1 text-sm font-tech tracking-widest mb-6">
+                        OPERATION CONCLUDED // 2026
                     </div>
                     <h2 class="text-4xl md:text-6xl font-tech font-bold mb-2 text-white">NATIONAL CYBER WARFARE CHAMPIONSHIP</h2>
-                    <h3 class="text-2xl md:text-3xl text-custom-primaryGlow font-tech font-bold tracking-widest mb-6">OPERATION BLACK CIPHER</h3>
+                    <h3 class="text-2xl md:text-3xl text-gray-400 font-tech font-bold tracking-widest mb-2">OPERATION BLACK CIPHER</h3>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-gray-500/30 bg-gray-500/10 text-gray-400 text-xs font-tech tracking-widest uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gray-500"></span> REGISTRATIONS CLOSED
+                    </div>
                     
                     <p class="text-custom-gray mb-8 text-lg">
                         Not a standard CTF. An AI-augmented, narrative-driven attack-defense environment simulating nation-state level cyber warfare, designed to push participants to their operational limits.
@@ -481,9 +583,9 @@
                         </div>
                     </div>
 
-                    <a href="https://blackcipher.nullgridslabs.dpdns.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-custom-primary font-tech tracking-widest transition-colors uppercase border-b border-custom-primary pb-1">
-                        ACCESS CTF PLATFORM <i class="ph-bold ph-arrow-right"></i>
-                    </a>
+                    <span class="inline-flex items-center gap-2 text-gray-500 font-tech tracking-widest uppercase border-b border-gray-600 pb-1 cursor-not-allowed select-none">
+                        REGISTRATIONS CLOSED <i class="ph-bold ph-lock-simple"></i>
+                    </span>
                 </div>
 
                 <div class="w-full lg:w-1/2 reveal delay-200">
@@ -520,6 +622,558 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+    <!-- New Sections -->
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="py-24 relative z-10 bg-custom-surface/30 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">03 // Core Offerings</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">OUR CORE SERVICES</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">Practical, scalable, and research-driven cybersecurity solutions tailored for startups, enterprises, educational institutions, and government organizations.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-shield-check text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Vulnerability Assessment &amp; VAPT</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Web app, API, mobile, network, and cloud pentesting to discover vulnerabilities before attackers do.</p>
+                    </div>
+                    <a href="services.html#offensive-security" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-magnifying-glass text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Digital Forensics &amp; IR (DFIR)</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Rapid response when every minute matters: malware analysis, ransomware investigations &amp; evidence triage.</p>
+                    </div>
+                    <a href="services.html#dfir" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-desktop text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Security Operations Center</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Continuous monitoring, Managed SOC, SIEM deployment, rule tuning &amp; MITRE ATT&amp;CK mapping.</p>
+                    </div>
+                    <a href="services.html#soc-blue-team" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-crosshair text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Threat Hunting</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Proactive identification of hidden adversaries, dormant malware, and persistent attack vectors.</p>
+                    </div>
+                    <a href="services.html#soc-blue-team" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-file-text text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Governance Risk &amp; Compliance</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Security risk assessments, ISO 27001 readiness, policy development, and vendor risk management.</p>
+                    </div>
+                    <a href="services.html#grc" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-student text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Security Awareness Training</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Human-focused cybersecurity education for corporate employees, schools, executives &amp; CTF events.</p>
+                    </div>
+                    <a href="services.html#security-awareness" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-eye-closed text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Managed Security Services</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">End-to-end security operations, continuous log monitoring, and managed threat protection.</p>
+                    </div>
+                    <a href="services.html#subscription-services" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="glass-panel p-6 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-custom-primary/10 border border-custom-primary/30 flex items-center justify-center text-custom-primary mb-4 group-hover:bg-custom-primary group-hover:text-white transition-colors duration-300">
+                            <i class="ph-bold ph-buildings text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">Security Consulting</h4>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Strategic security leadership, Virtual CISO advisory, architecture reviews, SME &amp; startup security.</p>
+                    </div>
+                    <a href="services.html#consultancy" class="text-xs font-tech text-custom-primaryGlow flex items-center gap-1 hover:underline">LEARN MORE <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <a href="services.html" class="inline-flex items-center gap-2 px-6 py-3 bg-custom-primary/10 border border-custom-primary/50 text-white font-tech hover:bg-custom-primary hover:text-white transition-all uppercase tracking-widest text-xs">
+                    View Full Services Catalog <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES WE SERVE -->
+    <section class="py-16 relative z-10 bg-custom-bg border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">Target Sectors</h2>
+            <h3 class="text-3xl font-tech font-bold text-white mb-8">INDUSTRIES WE SERVE</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-first-aid text-custom-primary"></i> Healthcare</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-graduation-cap text-custom-primary"></i> Education</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-bank text-custom-primary"></i> Financial Services</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-landmark text-custom-primary"></i> Government</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-factory text-custom-primary"></i> Manufacturing</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-shopping-cart text-custom-primary"></i> Retail</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-cpu text-custom-primary"></i> Technology</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-briefcase text-custom-primary"></i> SMEs</span>
+                <span class="px-4 py-2 bg-custom-surface/80 border border-custom-primary/30 rounded text-sm text-white font-tech"><i class="ph-bold ph-rocket-launch text-custom-primary"></i> Startups</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRODUCTS SECTION -->
+    <section id="products" class="py-24 relative z-10 bg-custom-surface/20 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">04 // Proprietary Tech</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">CYBERSECURITY PRODUCTS</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">Vetted software platforms engineered by NULLGRIDS LABS for incident response, threat intel, training, file encryption, and secrets management.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1: IRIS -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-custom-primary/40 bg-custom-primary/10 text-custom-primaryGlow text-[10px] font-tech uppercase rounded">DFIR PLATFORM</span>
+                            <i class="ph-bold ph-magnifying-glass text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">IRIS</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">Intelligent Incident Response Investigation System</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">A centralized platform for digital forensics, incident response, case management, evidence tracking, and investigation reporting.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore IRIS</a>
+                </div>
+
+                <!-- Product 2: ThreatIntelAI -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-purple-400/40 bg-purple-900/10 text-purple-300 text-[10px] font-tech uppercase rounded">AI INTEL</span>
+                            <i class="ph-bold ph-brain text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">ThreatIntelAI</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">AI-Powered Threat Intelligence Platform</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Real-time threat intelligence, automated IOC correlation, malware intelligence feeds, dynamic risk scoring, and threat briefs.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore ThreatIntelAI</a>
+                </div>
+
+                <!-- Product 3: SOCForge -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-custom-primary/40 bg-custom-primary/10 text-custom-primaryGlow text-[10px] font-tech uppercase rounded">SIMULATION</span>
+                            <i class="ph-bold ph-desktop text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">SOCForge</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">SOC Simulation &amp; Analyst Training</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Attack simulation engine, detection engineering labs, hands-on SIEM training, log analysis drills, and purple team exercises.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore SOCForge</a>
+                </div>
+
+                <!-- Product 4: NULLSHARE -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-green-400/40 bg-green-900/10 text-green-300 text-[10px] font-tech uppercase rounded">SECURE SHARING</span>
+                            <i class="ph-bold ph-lock text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">NULLSHARE</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">Encrypted File-Sharing Platform</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">End-to-end encrypted transfer, time-limited links, granular access control, zero-knowledge storage, and complete audit logs.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore NULLSHARE</a>
+                </div>
+
+                <!-- Product 5: SecureVault -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-custom-primary/40 bg-custom-primary/10 text-custom-primaryGlow text-[10px] font-tech uppercase rounded">SECRETS MGMT</span>
+                            <i class="ph-bold ph-key text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">SecureVault</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">Credential &amp; Secrets Solution</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">Password vaulting, API key storage, military-grade encryption, role-based access control (RBAC), and real-time activity logging.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore SecureVault</a>
+                </div>
+
+                <!-- Product 6: NetForensicToolkit & Phishing Detector -->
+                <div class="glass-panel p-8 hover-scale group border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2.5 py-0.5 border border-blue-400/40 bg-blue-900/10 text-blue-300 text-[10px] font-tech uppercase rounded">INVESTIGATION &amp; EMAIL</span>
+                            <i class="ph-bold ph-network text-3xl text-custom-primary"></i>
+                        </div>
+                        <h4 class="text-2xl font-tech font-bold text-white mb-2 group-hover:text-custom-primary transition-colors">NetForensic &amp; Phishing Detector</h4>
+                        <p class="text-xs text-custom-primaryGlow font-mono mb-3">Network PCAP &amp; Email Analysis</p>
+                        <p class="text-xs text-custom-gray leading-relaxed mb-4">PCAP timeline investigation, packet visualization, AI email scanning, domain reputation checking, and attachment scanning.</p>
+                    </div>
+                    <a href="products.html" class="px-4 py-2 border border-custom-primary/50 text-white hover:bg-custom-primary text-center transition-all uppercase tracking-widest text-[10px] font-tech">Explore Tools</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PRICING SECTION -->
+    <section id="pricing" class="py-24 relative z-10 bg-custom-surface/30 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">05 // Transparent Pricing</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">SERVICE &amp; CONSULTING PRICING</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">Affordable, transparent pricing tailored for startups, SMEs, enterprises, and educational institutions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Table 1: Security Assessment -->
+                <div class="glass-panel p-6 border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-custom-primaryGlow uppercase mb-3 pb-2 border-b border-custom-primary/20">Security Assessment</div>
+                        <ul class="space-y-3 text-xs mb-6">
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Website Security Audit</span> <span class="text-white font-mono font-bold">₹4,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Vulnerability Assessment</span> <span class="text-white font-mono font-bold">₹7,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Web Application VAPT</span> <span class="text-white font-mono font-bold">₹14,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Network VAPT</span> <span class="text-white font-mono font-bold">₹19,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">API Security Testing</span> <span class="text-white font-mono font-bold">₹12,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Mobile Security Testing</span> <span class="text-white font-mono font-bold">₹19,999</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-2 bg-custom-primary/10 border border-custom-primary/40 text-custom-primary hover:bg-custom-primary hover:text-white transition-all text-center text-xs font-tech uppercase">Request Audit</a>
+                </div>
+
+                <!-- Table 2: DFIR -->
+                <div class="glass-panel p-6 border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-custom-primaryGlow uppercase mb-3 pb-2 border-b border-custom-primary/20">DFIR Services</div>
+                        <ul class="space-y-3 text-xs mb-6">
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Incident Response</span> <span class="text-white font-mono font-bold">₹9,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Malware Analysis</span> <span class="text-white font-mono font-bold">₹14,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Digital Forensics</span> <span class="text-white font-mono font-bold">₹24,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Ransomware Investigation</span> <span class="text-white font-mono font-bold">₹39,999</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-2 bg-custom-primary/10 border border-custom-primary/40 text-custom-primary hover:bg-custom-primary hover:text-white transition-all text-center text-xs font-tech uppercase">Get Emergency IR</a>
+                </div>
+
+                <!-- Table 3: Managed Security -->
+                <div class="glass-panel p-6 border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-custom-primaryGlow uppercase mb-3 pb-2 border-b border-custom-primary/20">Managed Security (Monthly)</div>
+                        <ul class="space-y-3 text-xs mb-6">
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Managed SOC</span> <span class="text-white font-mono font-bold">₹29,999/mo</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Threat Hunting</span> <span class="text-white font-mono font-bold">₹14,999/mo</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Security Monitoring</span> <span class="text-white font-mono font-bold">₹19,999/mo</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-2 bg-custom-primary text-white hover:bg-purple-400 transition-all text-center text-xs font-tech uppercase">Subscribe SOC</a>
+                </div>
+
+                <!-- Table 4: Consulting -->
+                <div class="glass-panel p-6 border border-custom-primary/20 bg-custom-surface/40 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono text-custom-primaryGlow uppercase mb-3 pb-2 border-b border-custom-primary/20">Consulting &amp; Advisory</div>
+                        <ul class="space-y-3 text-xs mb-6">
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Security Consultation (1hr)</span> <span class="text-white font-mono font-bold">₹2,499</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">SME Security Package</span> <span class="text-white font-mono font-bold">₹9,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Startup Security Package</span> <span class="text-white font-mono font-bold">₹14,999</span></li>
+                            <li class="flex justify-between border-b border-white/5 pb-1"><span class="text-custom-gray">Virtual CISO</span> <span class="text-white font-mono font-bold">₹49,999/mo</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-2 bg-custom-primary/10 border border-custom-primary/40 text-custom-primary hover:bg-custom-primary hover:text-white transition-all text-center text-xs font-tech uppercase">Consult Expert</a>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center text-xs text-custom-gray max-w-2xl mx-auto italic font-mono bg-black/30 p-3 rounded border border-white/5">
+                Note: All prices are starting estimates. Final quotations depend on project scope, infrastructure, complexity, timeline, and organizational requirements.
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. RESEARCH & INNOVATION SECTION -->
+    <section id="research" class="py-24 relative z-10 bg-custom-surface/20 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">06 // R&amp;D Focus Areas</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">RESEARCH &amp; INNOVATION</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">NULLGRIDS LABS actively conducts cybersecurity research across advanced defensive and offensive domains.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                    <i class="ph-bold ph-bug text-3xl text-custom-primary mb-3"></i>
+                    <h4 class="font-tech font-bold text-white text-lg mb-1">Malware Analysis</h4>
+                    <p class="text-xs text-custom-gray">Reverse engineering binaries, behavioral analysis, and unpacker development.</p>
+                </div>
+                <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                    <i class="ph-bold ph-radar text-3xl text-custom-primary mb-3"></i>
+                    <h4 class="font-tech font-bold text-white text-lg mb-1">Detection Engineering</h4>
+                    <p class="text-xs text-custom-gray">Writing Sigma and YARA rules mapped to MITRE ATT&amp;CK threat techniques.</p>
+                </div>
+                <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                    <i class="ph-bold ph-eye text-3xl text-custom-primary mb-3"></i>
+                    <h4 class="font-tech font-bold text-white text-lg mb-1">Threat Intelligence</h4>
+                    <p class="text-xs text-custom-gray">Tracking threat actor TTPs, dark web monitoring, and automated IOC aggregation.</p>
+                </div>
+                <div class="glass-panel p-6 border-l-2 border-custom-primary">
+                    <i class="ph-bold ph-windows-logo text-3xl text-custom-primary mb-3"></i>
+                    <h4 class="font-tech font-bold text-white text-lg mb-1">Windows &amp; AD Security</h4>
+                    <p class="text-xs text-custom-gray">Active Directory attack paths, Kerberos security, and internal network hardening.</p>
+                </div>
+                <div class="glass-panel p-6 border-l-2 border-custom-primary sm:col-span-2 lg:col-span-2">
+                    <i class="ph-bold ph-swords text-3xl text-custom-primary mb-3"></i>
+                    <h4 class="font-tech font-bold text-white text-lg mb-1">Purple Teaming &amp; AI Security</h4>
+                    <p class="text-xs text-custom-gray">Collaborative red/blue exercises and researching AI model vulnerabilities and defensive LLM agents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Paper 1 -->
+                <div class="glass-panel p-6 border-l-4 border-custom-primary bg-custom-surface/40 hover-scale flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[10px] font-mono text-custom-primaryGlow tracking-widest bg-custom-primary/10 border border-custom-primary/20 px-2 py-0.5 rounded">STATUS: PRE-PRINT</span>
+                            <span class="text-xs text-custom-gray">JULY 2026</span>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 leading-snug">AI-Augmented Adaptive Threat Simulations in Student-led Cyber Ranges</h4>
+                        <p class="text-xs text-custom-gray mb-4 leading-relaxed">Analyzing methods for using localized small language models to dynamically adjust Capture-the-Flag vulnerabilities based on real-time student team interaction logs.</p>
+                        <p class="text-[11px] text-custom-gray/60 font-mono mb-6">Authors: Syed Raihaan S, Harishakthi</p>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-mono border-t border-custom-primary/10 pt-4">
+                        <span class="text-[10px] text-custom-primaryGlow">KEYWORDS: SLM, CTF, DEVSEC</span>
+                        <div class="flex gap-3 text-custom-primaryGlow">
+                            <a href="#" class="hover:underline flex items-center gap-1"><i class="ph ph-file-text"></i> PDF</a>
+                            <a href="#" class="hover:underline flex items-center gap-1"><i class="ph ph-code"></i> CODE</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paper 2 -->
+                <div class="glass-panel p-6 border-l-4 border-custom-primary bg-custom-surface/40 hover-scale flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[10px] font-mono text-custom-primaryGlow tracking-widest bg-custom-primary/10 border border-custom-primary/20 px-2 py-0.5 rounded">STATUS: SUBMITTED</span>
+                            <span class="text-xs text-custom-gray">MAY 2026</span>
+                        </div>
+                        <h4 class="text-xl font-tech font-bold text-white mb-2 leading-snug">Gamification Frameworks in Secondary School Cyber Safety Awareness</h4>
+                        <p class="text-xs text-custom-gray mb-4 leading-relaxed">An empirical study measuring retention rates of digital hygiene rules among teenagers when delivered via sandboxed attack-defense exercises versus slides.</p>
+                        <p class="text-[11px] text-custom-gray/60 font-mono mb-6">Authors: sheik nifla, Sashvini</p>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-mono border-t border-custom-primary/10 pt-4">
+                        <span class="text-[10px] text-custom-primaryGlow">KEYWORDS: PEDAGOGY, GAME-BASED</span>
+                        <div class="flex gap-3 text-custom-primaryGlow">
+                            <a href="#" class="hover:underline flex items-center gap-1"><i class="ph ph-file-text"></i> PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ECOSYSTEM MAP SECTION -->
+    <section id="ecosystem" class="py-24 relative z-10 bg-custom-surface/30 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">09 // TOPOLOGY COMMAND</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">ECOSYSTEM TOPOLOGY</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">Interactive diagram of the operational nodes connecting contributors, training modules, cyber range infrastructures, and allied institutional targets.</p>
+            </div>
+            
+            <div class="glass-panel p-6 md:p-10 border border-custom-primary/20 bg-custom-surface/40 rounded flex flex-col items-center justify-center relative overflow-hidden">
+                <!-- SVG Network Topology -->
+                <svg viewBox="0 0 800 400" class="w-full h-auto max-w-3xl z-10 node-glow">
+                    <!-- Connections -->
+                    <line x1="400" y1="200" x2="200" y2="100" stroke="rgba(168, 85, 247, 0.4)" stroke-width="2" class="dash-line" />
+                    <line x1="400" y1="200" x2="600" y2="100" stroke="rgba(168, 85, 247, 0.4)" stroke-width="2" class="dash-line" />
+                    <line x1="400" y1="200" x2="200" y2="300" stroke="rgba(168, 85, 247, 0.4)" stroke-width="2" class="dash-line" />
+                    <line x1="400" y1="200" x2="600" y2="300" stroke="rgba(168, 85, 247, 0.4)" stroke-width="2" class="dash-line" />
+                    <line x1="200" y1="100" x2="100" y2="200" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1.5" />
+                    <line x1="200" y1="300" x2="100" y2="200" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1.5" />
+                    <line x1="600" y1="100" x2="700" y2="200" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1.5" />
+                    <line x1="600" y1="300" x2="700" y2="200" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1.5" />
+
+                    <!-- Pulsing Glow Circles under active nodes -->
+                    <circle cx="400" cy="200" r="14" fill="rgba(168, 85, 247, 0.3)" class="node-pulse" />
+                    <circle cx="200" cy="100" r="10" fill="rgba(168, 85, 247, 0.15)" class="node-pulse" style="animation-delay: 0.5s;" />
+                    <circle cx="600" cy="100" r="10" fill="rgba(168, 85, 247, 0.15)" class="node-pulse" style="animation-delay: 1s;" />
+                    <circle cx="200" cy="300" r="10" fill="rgba(168, 85, 247, 0.15)" class="node-pulse" style="animation-delay: 1.5s;" />
+                    <circle cx="600" cy="300" r="10" fill="rgba(168, 85, 247, 0.15)" class="node-pulse" style="animation-delay: 2s;" />
+
+                    <!-- Nodes -->
+                    <!-- Center Core Node -->
+                    <circle cx="400" cy="200" r="10" fill="#A855F7" stroke="#ffffff" stroke-width="2" />
+                    <!-- Sub Nodes -->
+                    <circle cx="200" cy="100" r="8" fill="#1A0B2E" stroke="#A855F7" stroke-width="2" />
+                    <circle cx="600" cy="100" r="8" fill="#1A0B2E" stroke="#A855F7" stroke-width="2" />
+                    <circle cx="200" cy="300" r="8" fill="#1A0B2E" stroke="#A855F7" stroke-width="2" />
+                    <circle cx="600" cy="300" r="8" fill="#1A0B2E" stroke="#A855F7" stroke-width="2" />
+                    <circle cx="100" cy="200" r="6" fill="#1A0B2E" stroke="rgba(168, 85, 247, 0.5)" stroke-width="1.5" />
+                    <circle cx="700" cy="200" r="6" fill="#1A0B2E" stroke="rgba(168, 85, 247, 0.5)" stroke-width="1.5" />
+
+                    <!-- Text Labels -->
+                    <text x="400" y="178" font-family="Rajdhani" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CORE MANAGEMENT</text>
+                    <text x="200" y="78" font-family="Rajdhani" font-size="12" fill="#A855F7" text-anchor="middle">INSTRUCTION &amp; BOOTCAMPS</text>
+                    <text x="600" y="78" font-family="Rajdhani" font-size="12" fill="#A855F7" text-anchor="middle">CYBER INFRASTRUCTURE</text>
+                    <text x="200" y="325" font-family="Rajdhani" font-size="12" fill="#A855F7" text-anchor="middle">SCHOOL OUTREACH</text>
+                    <text x="600" y="325" font-family="Rajdhani" font-size="12" fill="#A855F7" text-anchor="middle">CONTRIBUTORS &amp; STAFF</text>
+                    <text x="100" y="222" font-family="Rajdhani" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">ACADEMIC SITES</text>
+                    <text x="700" y="222" font-family="Rajdhani" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">COMMUNITY NODE</text>
+                </svg>
+                
+                <!-- Legend -->
+                <div class="mt-8 flex flex-wrap justify-center gap-6 text-[10px] font-mono tracking-widest text-custom-gray z-10">
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-custom-primary"></span> CORE OPERATIONS</span>
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full border border-custom-primary bg-custom-surface"></span> STAGED CHANNELS</span>
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full border border-custom-primary/50 bg-custom-surface"></span> CONNECTED OUTPOSTS</span>
+                </div>
+                
+                <div class="absolute bottom-4 right-4 z-10">
+                    <a href="ecosystem.html" target="_blank" class="text-xs font-tech text-custom-primaryGlow hover:underline flex items-center gap-1">VIEW FULL MAP <i class="ph ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CAREERS & ROLES SECTION -->
+    <section id="careers" class="py-24 relative z-10 bg-custom-surface/20 border-t border-custom-primary/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">08 // Join Our Team</h2>
+                <h3 class="text-4xl md:text-5xl font-tech font-bold text-white">BUILD THE FUTURE OF CYBERSECURITY</h3>
+                <p class="text-custom-gray mt-4 max-w-2xl mx-auto">Join a team passionate about innovation, research, and practical cybersecurity. Whether you're a student beginning your journey or an experienced professional, NULLGRIDS LABS offers opportunities to learn, contribute, and grow.</p>
+            </div>
+
+            <!-- Current Opportunities Grid -->
+            <div class="mb-16">
+                <h4 class="text-xl font-tech font-bold text-white mb-6 uppercase tracking-wider text-center">CURRENT OPPORTUNITIES</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-desktop text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">SOC Analyst Intern</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Operations</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-magnifying-glass text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">DFIR Intern</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Forensics</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-eye text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Threat Intel Intern</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Research</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-bug text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Malware Analysis Intern</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Reverse Eng</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-radar text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Detection Eng Intern</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Blue Team</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-code text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Web Security Researcher</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">VAPT</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-terminal-window text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Full Stack Developer</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Engineering</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-article text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Technical Content Writer</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Publications</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-palette text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Graphic Designer</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Media &amp; UI</span>
+                    </div>
+                    <div class="glass-panel p-4 border border-custom-primary/20 hover:border-custom-primary text-center">
+                        <i class="ph-bold ph-users text-2xl text-custom-primary mb-2"></i>
+                        <h5 class="font-tech font-bold text-white text-sm">Community Manager</h5>
+                        <span class="text-[10px] text-custom-primaryGlow font-mono">Outreach</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hiring Process Pipeline -->
+            <div class="glass-panel p-8 border border-custom-primary/20 mb-12">
+                <h4 class="text-xl font-tech font-bold text-white mb-6 uppercase tracking-wider text-center">HIRING PROCESS</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 text-center font-tech">
+                    <div class="p-3 border-l-2 border-custom-primary bg-black/30">
+                        <div class="text-custom-primary font-bold">STEP 01</div>
+                        <div class="text-white text-sm">Application Submission</div>
+                    </div>
+                    <div class="p-3 border-l-2 border-custom-primary bg-black/30">
+                        <div class="text-custom-primary font-bold">STEP 02</div>
+                        <div class="text-white text-sm">Resume Screening</div>
+                    </div>
+                    <div class="p-3 border-l-2 border-custom-primary bg-black/30">
+                        <div class="text-custom-primary font-bold">STEP 03</div>
+                        <div class="text-white text-sm">Technical Assessment</div>
+                    </div>
+                    <div class="p-3 border-l-2 border-custom-primary bg-black/30">
+                        <div class="text-custom-primary font-bold">STEP 04</div>
+                        <div class="text-white text-sm">Interview</div>
+                    </div>
+                    <div class="p-3 border-l-2 border-custom-primary bg-black/30">
+                        <div class="text-custom-primary font-bold">STEP 05</div>
+                        <div class="text-white text-sm">Offer &amp; Onboarding</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-center">
+                <a href="apply.html" class="px-8 py-4 bg-custom-primary text-white font-tech font-bold uppercase tracking-widest hover:bg-purple-400 transition-all shadow-[0_0_15px_rgba(168,85,247,0.3)] flex items-center gap-2">
+                    <i class="ph ph-terminal-window"></i> Submit Application / Apply Now
+                </a>
             </div>
         </div>
     </section>
@@ -584,7 +1238,7 @@
     </section>
 
     <!-- CORE MANAGEMENT TEAM -->
-    <section class="py-24 relative z-10 border-b border-custom-primary/20 bg-custom-surface/50">
+    <section id="team" class="py-24 relative z-10 border-b border-custom-primary/20 bg-custom-surface/50">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 reveal">
                 <h2 class="text-sm font-tech text-custom-primary tracking-widest uppercase mb-2">Leadership // Core Team</h2>
@@ -636,7 +1290,7 @@
                 <!-- 4: Marketing Lead -->
                 <div class="glass-panel p-6 cyber-border reveal hover:bg-custom-surfaceHover">
                     <div class="text-[10px] font-tech text-custom-primaryGlow tracking-widest mb-2 uppercase border border-custom-primary/30 inline-block px-2 py-0.5 rounded bg-custom-primary/10">Marketing Lead</div>
-                    <h4 class="text-xl font-tech font-bold text-white mb-4">SanthaKumar</h4>
+                    <h4 class="text-xl font-tech font-bold text-white mb-4">Priyan</h4>
                     <ul class="text-xs text-custom-gray space-y-1.5 font-mono">
                         <li><span class="text-custom-primary">&gt;</span> Brand Identity</li>
                         <li><span class="text-custom-primary">&gt;</span> Event Media &amp; Creative Direction</li>
@@ -764,7 +1418,7 @@
     </section>
 
     <!-- 7. ACADEMIC INTEGRATION -->
-    <section id="services" class="py-24 relative z-10 border-y border-custom-primary/20">
+    <section id="academic" class="py-24 relative z-10 border-y border-custom-primary/20">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="order-2 lg:order-1 reveal relative h-[500px] border border-custom-primary/30 glass-panel rounded overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.1)]">
@@ -931,15 +1585,18 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 border border-red-400/50 bg-red-400/10 text-red-400 text-xs font-tech tracking-widest rounded mb-4">
                             <span class="w-1.5 h-1.5 bg-red-400 rounded-full animate-pulse"></span> CLASSIFIED // UPCOMING
                         </div>
-                        <h5 class="text-white font-tech font-bold text-3xl mb-2 text-glow">NCWC '26</h5>
+                        <h5 class="text-white font-tech font-bold text-3xl mb-2 text-glow">NCWC '26 (Closed)</h5>
                         <p class="text-custom-primaryGlow font-tech tracking-widest text-sm mb-3">NATIONAL CYBER WARFARE CHAMPIONSHIP</p>
                         <p class="text-custom-gray text-xs max-w-xs mx-auto">Live attack-defense finals. Imagery will be released post-event.</p>
                     </div>
                     <div class="absolute inset-0 bg-custom-primary/80 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center p-6 text-center backdrop-blur-sm">
-                        <div>
-                            <h5 class="text-white font-tech font-bold text-2xl mb-1">NCWC '26 FINALS (Coming Soon)</h5>
+
+                        <div class="text-center">
+                            <h5 class="text-white font-tech font-bold text-2xl mb-1">NCWC '26 FINALS (Closed)</h5>
                             <p class="text-white/80 text-sm">Live attack-defense execution</p>
+                            <a href="https://example.com/ncwc-2026" target="_blank" class="mt-4 inline-block px-4 py-2 bg-custom-primary text-white font-tech rounded hover:bg-custom-primary/80 transition-colors">Watch the Finals</a>
                         </div>
+
                     </div>
                 </div>
                 

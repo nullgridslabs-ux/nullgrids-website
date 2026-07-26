@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NULLGRIDS Labs – Services</title>
+    <meta name="description" content="Explore NULLGRIDS Labs services and watch the NCWC ’26 finals live.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Custom CSS for services page enhancements */
+:root {
+  --custom-primary: #A855F7;
+  --custom-primaryGlow: #C084FC;
+  --custom-bg: #1A1A2E;
+  --custom-gray: #E0E0E0;
+}
+
+/* Global body styling */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--custom-bg);
+  color: var(--custom-gray);
+}
+
+/* Table styling */
+table {
+  background-color: var(--custom-bg);
+  color: var(--custom-gray);
+}
+thead {
+  background-color: rgba(168, 85, 247, 0.2);
+}
+
+/* Ensure all service sections are fully visible */
+.service-catalog {
+  overflow: visible !important;
+}
+
+/* Navbar dropdown – allow scrolling if many items */
+.navbar .group:hover > .absolute {
+  display: block !important;
+  max-height: 80vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--custom-primary) transparent;
+}
+
+/* TOC styling */
+#toc { border-bottom: 1px solid rgba(168, 85, 247, 0.2); }
+#toc ul li a { color: var(--custom-gray); transition: color 0.3s ease; }
+#toc ul li a:hover { color: var(--custom-primary); }
+#toc ul li a.active { font-weight: 600; color: var(--custom-primaryGlow); }
+
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body class="font-tech bg-custom-bg text-custom-gray">
+    <!-- Re‑use the site navbar for consistency -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-custom-bg/90 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="logo.jpeg" alt="NULLGRIDS Labs Logo" class="w-10 h-10 object-contain" loading="lazy"/>
+                <span class="font-tech text-2xl font-bold tracking-widest text-white group-hover:text-custom-primaryGlow transition-colors">NULLGRIDS</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-sm font-tech tracking-wide text-custom-gray">
+                <a href="#about" class="hover:text-custom-primary transition-colors uppercase">About</a>
+                <div class="relative group inline-block">
+                  <a href="services.html" class="hover:text-custom-primary transition-colors uppercase focus:outline-none">Services</a>
+                  <div class="absolute hidden group-hover:block bg-custom-bg/90 border border-custom-primary rounded shadow-lg mt-2 min-w-[200px]">
+                    <a href="#offensive-security" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Offensive Security</a>
+                    <a href="#dfir" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">DFIR</a>
+                    <a href="#soc-blue-team" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">SOC & Blue Team</a>
+                    <a href="#grc" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">GRC</a>
+                    <a href="#cloud-security" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Cloud Security</a>
+                    <a href="#security-awareness" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Security Awareness</a>
+                    <a href="#professional-training" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Professional Training</a>
+                    <a href="#consultancy" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Consultancy</a>
+                    <a href="#development-implementation" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Development & Implementation</a>
+                    <a href="#products" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Products</a>
+                    <a href="#annual-packages" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Annual Packages</a>
+                    <a href="#emergency-services" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Emergency Services</a>
+                    <a href="#subscription-services" class="block px-4 py-2 text-sm text-custom-gray hover:bg-custom-primary/10">Subscription Services</a>
+                  </div>
+                </div>
+                <a href="products.html" class="hover:text-custom-primary transition-colors uppercase">Products</a>
+                <a href="service-catalog.html" class="hover:text-custom-primary transition-colors uppercase">Service Catalog</a>
+                <a href="#faq" class="hover:text-custom-primary transition-colors uppercase">FAQ</a>
+                <a href="apply.html" class="px-5 py-2 bg-custom-primary/10 border border-custom-primary text-custom-primary hover:bg-custom-primary hover:text-white transition-all uppercase shadow-[0_0_15px_rgba(168,85,247,0.2)]">Join Ecosystem</a>
+            </div>
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-custom-primary p-2" aria-label="Toggle menu">
+                <i id="mobile-menu-icon" class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+    <!-- Sticky Table of Contents -->
+    <nav id="toc" class="sticky top-0 bg-custom-bg/90 backdrop-blur-lg z-30 py-2 shadow-md">
+      <ul class="flex flex-wrap justify-center space-x-4 text-sm text-custom-gray">
+        <li><a href="#offensive-security" class="hover:text-custom-primary transition-colors">Offensive Security</a></li>
+        <li><a href="#dfir" class="hover:text-custom-primary transition-colors">DFIR</a></li>
+        <li><a href="#soc-blue-team" class="hover:text-custom-primary transition-colors">SOC & Blue Team</a></li>
+        <li><a href="#grc" class="hover:text-custom-primary transition-colors">GRC</a></li>
+        <li><a href="#cloud-security" class="hover:text-custom-primary transition-colors">Cloud Security</a></li>
+        <li><a href="#security-awareness" class="hover:text-custom-primary transition-colors">Security Awareness</a></li>
+        <li><a href="#professional-training" class="hover:text-custom-primary transition-colors">Professional Training</a></li>
+        <li><a href="#consultancy" class="hover:text-custom-primary transition-colors">Consultancy</a></li>
+        <li><a href="#development-implementation" class="hover:text-custom-primary transition-colors">Development & Implementation</a></li>
+        <li><a href="#products" class="hover:text-custom-primary transition-colors">Products</a></li>
+        <li><a href="#annual-packages" class="hover:text-custom-primary transition-colors">Annual Packages</a></li>
+        <li><a href="#emergency-services" class="hover:text-custom-primary transition-colors">Emergency Services</a></li>
+        <li><a href="#subscription-services" class="hover:text-custom-primary transition-colors">Subscription Services</a></li>
+      </ul>
+    </nav>
+
+    <main class="pt-24 max-w-7xl mx-auto px-6">
+            <section class="py-12" id="services">
+                <h1 class="text-4xl font-bold text-white mb-8 text-center">Our Services</h1>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-custom-bg/30 border border-custom-primary/30 rounded-lg p-6 shadow-lg md:col-span-2 text-center">
+                        <h2 class="text-2xl font-semibold text-white mb-2 font-tech">Comprehensive Cybersecurity Services</h2>
+                        <p class="text-custom-gray max-w-2xl mx-auto text-sm">Whether you are a startup, enterprise, educational institution, or government entity, NULLGRIDS LABS provides end-to-end security assessments, forensic investigation, SOC operations, compliance, and training.</p>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-semibold text-white mt-12 mb-4 font-tech">Complete Service Catalog</h2>
+                <!-- Full Service Catalog -->
+                <div class="service-catalog">
+                     <h2 id="offensive-security" class="text-2xl font-semibold text-white mt-10 mb-4">Offensive Security</h2>
+                    <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Basic Website Security Audit</td><td class="px-4 py-2">₹4,999</td></tr><tr><td class="px-4 py-2">Vulnerability Assessment (VA)</td><td class="px-4 py-2">₹7,999</td></tr><tr><td class="px-4 py-2">Web Application VAPT</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Network VAPT</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Internal Network Penetration Testing</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">External Infrastructure Penetration Testing</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">API Security Testing</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Mobile Application Security Assessment</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Secure Code Review</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Wireless Security Assessment</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Cloud Security Assessment</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Active Directory Security Assessment</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">Red Team Assessment</td><td class="px-4 py-2">₹49,999+</td></tr><tr><td class="px-4 py-2">Social Engineering Assessment</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Phishing Simulation Campaign</td><td class="px-4 py-2">₹9,999</td></tr></tbody></table></div>
+                     <h2 id="dfir" class="text-2xl font-semibold text-white mt-10 mb-4">Digital Forensics &amp; Incident Response (DFIR)</h2>
+                    <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Incident Response Consultation</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">Digital Forensic Investigation</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Malware Analysis</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Ransomware Investigation</td><td class="px-4 py-2">₹39,999</td></tr><tr><td class="px-4 py-2">Email Forensics</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Windows Forensics</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Network Forensics</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Mobile Device Forensics</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Log Analysis</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">Evidence Collection &amp; Preservation</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Timeline Reconstruction</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Breach Investigation</td><td class="px-4 py-2">₹49,999+</td></tr></tbody></table></div>
+                     <h2 id="soc-blue-team" class="text-2xl font-semibold text-white mt-10 mb-4">SOC &amp; Blue Team</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Managed SOC (Monthly)</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">Threat Hunting</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">SIEM Deployment</td><td class="px-4 py-2">₹34,999</td></tr><tr><td class="px-4 py-2">SIEM Rule Tuning</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Detection Engineering</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Sigma Rule Development</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">SOC Health Assessment</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Security Monitoring</td><td class="px-4 py-2">₹19,999/month</td></tr><tr><td class="px-4 py-2">Log Source Integration</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">MITRE ATT&amp;CK Mapping</td><td class="px-4 py-2">₹12,999</td></tr></tbody></table></div>
+                     <h2 id="grc" class="text-2xl font-semibold text-white mt-10 mb-4">Governance, Risk &amp; Compliance (GRC)</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Security Risk Assessment</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Cybersecurity Gap Assessment</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Security Policy Development</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">ISO 27001 Readiness Assessment</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Compliance Consultation</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Vendor Risk Assessment</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Business Continuity Planning</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Security Documentation</td><td class="px-4 py-2">₹9,999</td></tr></tbody></table></div>
+                     <h2 id="cloud-security" class="text-2xl font-semibold text-white mt-10 mb-4">Cloud Security</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">AWS Security Assessment</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Azure Security Assessment</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Google Cloud Security Assessment</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Cloud Configuration Review</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Kubernetes Security Review</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">Docker Security Review</td><td class="px-4 py-2">₹14,999</td></tr></tbody></table></div>
+                     <h2 id="security-awareness" class="text-2xl font-semibold text-white mt-10 mb-4">Security Awareness &amp; Training</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Cyber Awareness Session</td><td class="px-4 py-2">₹4,999</td></tr><tr><td class="px-4 py-2">School Cyber Safety Program</td><td class="px-4 py-2">₹7,999</td></tr><tr><td class="px-4 py-2">College Workshop</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">Corporate Security Awareness</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Executive Cybersecurity Briefing</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Faculty Development Program</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Capture The Flag (CTF) Event</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Cybersecurity Bootcamp</td><td class="px-4 py-2">₹14,999</td></tr></tbody></table></div>
+                     <h2 id="professional-training" class="text-2xl font-semibold text-white mt-10 mb-4">Professional Training Programs</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Program</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">SOC Analyst Program</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">DFIR Program</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Detection Engineering Program</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Threat Hunting Program</td><td class="px-4 py-2">₹12,999</td></tr><tr><td class="px-4 py-2">Malware Analysis Program</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">GRC Program</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">VAPT Program</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Cybersecurity Career Accelerator</td><td class="px-4 py-2">₹19,999</td></tr></tbody></table></div>
+                     <h2 id="consultancy" class="text-2xl font-semibold text-white mt-10 mb-4">Consultancy</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Cybersecurity Consultation (1 Hour)</td><td class="px-4 py-2">₹2,499</td></tr><tr><td class="px-4 py-2">SME Security Consultation</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">Startup Security Consultation</td><td class="px-4 py-2">₹14,999</td></tr><tr><td class="px-4 py-2">Security Architecture Review</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">CISO Advisory (Monthly)</td><td class="px-4 py-2">₹49,000</td></tr><tr><td class="px-4 py-2">Security Strategy Consulting</td><td class="px-4 py-2">₹29,999</td></tr></tbody></table></div>
+                     <h2 id="development-implementation" class="text-2xl font-semibold text-white mt-10 mb-4">Development &amp; Implementation</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Secure Website Development</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">Security Dashboard Development</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">SIEM Implementation</td><td class="px-4 py-2">₹49,999</td></tr><tr><td class="px-4 py-2">SOC Setup</td><td class="px-4 py-2">₹99,999</td></tr><tr><td class="px-4 py-2">Secure API Development</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Cybersecurity Automation</td><td class="px-4 py-2">₹29,999</td></tr></tbody></table></div>
+                     <h2 id="products" class="text-2xl font-semibold text-white mt-10 mb-4">Products (Licensing)</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Product</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">ThreatIntelAI</td><td class="px-4 py-2">Custom Quote</td></tr><tr><td class="px-4 py-2">IRIS</td><td class="px-4 py-2">Custom Quote</td></tr><tr><td class="px-4 py-2">SOCForge</td><td class="px-4 py-2">Custom Quote</td></tr><tr><td class="px-4 py-2">NULLSHARE</td><td class="px-4 py-2">Custom Quote</td></tr><tr><td class="px-4 py-2">SecureVault</td><td class="px-4 py-2">Custom Quote</td></tr><tr><td class="px-4 py-2">NetForensicToolkit</td><td class="px-4 py-2">Custom Quote</td></tr></tbody></table></div>
+                     <h2 id="annual-packages" class="text-2xl font-semibold text-white mt-10 mb-4">Annual Security Packages</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Package</th><th class="px-4 py-2 text-left text-white">Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Starter Security (Small Business)</td><td class="px-4 py-2">₹49,999/year</td></tr><tr><td class="px-4 py-2">Business Security</td><td class="px-4 py-2">₹1,49,999/year</td></tr><tr><td class="px-4 py-2">Professional Security</td><td class="px-4 py-2">₹2,99,999/year</td></tr><tr><td class="px-4 py-2">Enterprise Security</td><td class="px-4 py-2">Custom Quote</td></tr></tbody></table></div>
+                     <h2 id="emergency-services" class="text-2xl font-semibold text-white mt-10 mb-4">Emergency Services</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Starting Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Emergency Incident Response</td><td class="px-4 py-2">₹49,999</td></tr><tr><td class="px-4 py-2">Emergency Malware Removal</td><td class="px-4 py-2">₹24,999</td></tr><tr><td class="px-4 py-2">Emergency Website Recovery</td><td class="px-4 py-2">₹19,999</td></tr><tr><td class="px-4 py-2">Ransomware Recovery Assistance</td><td class="px-4 py-2">₹74,999</td></tr><tr><td class="px-4 py-2">Critical Security Breach Support</td><td class="px-4 py-2">Custom Quote</td></tr></tbody></table></div>
+                     <h2 id="subscription-services" class="text-2xl font-semibold text-white mt-10 mb-4">Subscription Services</h2>
+                 <div class="overflow-x-auto"><table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg"><thead class="bg-custom-primary/20"><tr><th class="px-4 py-2 text-left text-white">Service</th><th class="px-4 py-2 text-left text-white">Monthly Price</th></tr></thead><tbody class="text-custom-gray"><tr><td class="px-4 py-2">Managed SOC</td><td class="px-4 py-2">₹29,999</td></tr><tr><td class="px-4 py-2">Vulnerability Monitoring</td><td class="px-4 py-2">₹9,999</td></tr><tr><td class="px-4 py-2">Threat Intelligence Reports</td><td class="px-4 py-2">₹4,999</td></tr><tr><td class="px-4 py-2">Security Health Checks</td><td class="px-4 py-2">₹7,999</td></tr><tr><td class="px-4 py-2">Security Awareness Subscription</td><td class="px-4 py-2">₹4,999</td></tr></tbody></table></div>
+                  </section>
+                  <section class="py-12" id="products-development">
+                    <h2 class="text-2xl font-semibold text-white mt-10 mb-4">Products Under Development</h2>
+                    <div class="overflow-x-auto">
+                      <table class="min-w-full bg-custom-bg/30 rounded-lg shadow-lg">
+                        <thead class="bg-custom-primary/20">
+                          <tr>
+                            <th class="px-4 py-2 text-left text-white">Product</th>
+                            <th class="px-4 py-2 text-left text-white">Revenue Model</th>
+                            <th class="px-4 py-2 text-left text-white">Long-Term Potential</th>
+                          </tr>
+                        </thead>
+                        <tbody class="text-custom-gray">
+                          <tr><td class="px-4 py-2">IRIS XDR</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">Very High</td></tr>
+                          <tr><td class="px-4 py-2">ThreatIntelAI</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">Very High</td></tr>
+                          <tr><td class="px-4 py-2">SOCForge</td><td class="px-4 py-2">Subscription</td><td class="px-4 py-2">High</td></tr>
+                          <tr><td class="px-4 py-2">NULLGRIDS Academy</td><td class="px-4 py-2">Subscription</td><td class="px-4 py-2">High</td></tr>
+                          <tr><td class="px-4 py-2">AI SOC Analyst</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">High</td></tr>
+                          <tr><td class="px-4 py-2">DetectionHub</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">High</td></tr>
+                          <tr><td class="px-4 py-2">NetForensicToolkit</td><td class="px-4 py-2">License + Subscription</td><td class="px-4 py-2">Medium</td></tr>
+                          <tr><td class="px-4 py-2">SecureVault</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">Medium</td></tr>
+                          <tr><td class="px-4 py-2">NULLSHARE Enterprise</td><td class="px-4 py-2">SaaS</td><td class="px-4 py-2">Medium</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+            </section>
+    </main>
+
+    <footer class="bg-custom-bg/90 text-custom-gray py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-6 text-center flex flex-col items-center">
+            <img src="logo.jpeg" alt="NULLGRIDS Labs Logo" class="w-12 h-12 mb-2" loading="lazy"/>
+            <p class="text-sm">© 2026 NULLGRIDS Labs. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

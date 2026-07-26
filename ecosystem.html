@@ -340,244 +340,275 @@
     </script>
 
     <script>
-        // Ecosystem Data Structure
-        const ecosystemData = {
-            center: {
-                id: 'center',
-                title: 'NULLGRIDS LABS',
-                icon: 'ph-shield-check',
+        // === HIERARCHICAL TREE TOPOLOGY ===
+        // Layout: Center → 3 Division Hubs → Leaf Nodes per hub
+        // Center is at (2000, 2000). Hubs are one level below. Leaves branch further down.
+
+        const CX = 2000, CY = 2000;
+
+        // Hub positions — spread left / center / right under the center node
+        const hubs = [
+            {
+                id: 'hub-leadership',
+                title: 'LEADERSHIP',
+                icon: 'ph-users-three',
+                color: '#A855F7',
+                x: 1400, y: 2300,
                 content: `
-                    <div class="text-sm text-custom-primaryGlow italic mb-4 font-tech">Where Protection and Knowledge Comes Together for Education</div>
-                    <div class="inline-block px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs rounded mb-4 font-tech uppercase">MSME Registered Enterprise</div>
-                    <div class="text-left text-xs space-y-2 border-t border-white/10 pt-3">
-                        <div class="flex justify-between"><span class="text-custom-gray">Registration:</span> <span class="font-mono text-white">UDYAM-TN-03-0328657</span></div>
-                        <div class="flex justify-between"><span class="text-custom-gray">Founder:</span> <span class="font-bold text-white">Syed Raihaan</span></div>
-                    </div>
-                `,
-                isCenter: true
+                    <div class="text-xs text-custom-primary mb-3 font-tech uppercase tracking-widest border-b border-custom-primary/20 pb-1">Executive Board</div>
+                    <ul class="node-list">
+                        <li><span class="text-white font-semibold">Syed Raihaan</span><br><span class="text-[10px] text-custom-gray">Founder & Proprietor / CTO</span></li>
+                        <li><span class="text-white font-semibold">Harisakthi</span><br><span class="text-[10px] text-custom-gray">CEO</span></li>
+                        <li><span class="text-white font-semibold">Sheik Nifla</span><br><span class="text-[10px] text-custom-gray">CDCO</span></li>
+                        <li><span class="text-white font-semibold">Santha Kumar</span><br><span class="text-[10px] text-custom-gray">CMA</span></li>
+                        <li><span class="text-white font-semibold">Tamilselvan</span><br><span class="text-[10px] text-custom-gray">CFO</span></li>
+                    </ul>
+                `
             },
-            nodes: [
-                {
-                    id: 'node-1',
-                    title: 'LEADERSHIP',
-                    icon: 'ph-users-three',
-                    content: `
-                        <div class="text-xs text-custom-primary mb-3 font-tech uppercase tracking-widest border-b border-custom-primary/20 pb-1">Executive Board Cluster</div>
-                        <ul class="node-list">
-                            <li><span class="text-white font-semibold">Syed Raihaan</span> <br><span class="text-[10px] text-custom-gray">Founder & Proprietor / CTO</span></li>
-                            <li><span class="text-white font-semibold">Harisakthi</span> <br><span class="text-[10px] text-custom-gray">CEO</span></li>
-                            <li><span class="text-white font-semibold">Sheik Nifla</span> <br><span class="text-[10px] text-custom-gray">CDCO</span></li>
-                            <li><span class="text-white font-semibold">Santha Kumar</span> <br><span class="text-[10px] text-custom-gray">CMA</span></li>
-                            <li><span class="text-white font-semibold">Tamilselvan</span> <br><span class="text-[10px] text-custom-gray">CFO</span></li>
-                        </ul>
-                    `
-                },
-                {
-                    id: 'node-2',
-                    title: 'TECHNICAL DIVISION',
-                    icon: 'ph-terminal-window',
-                    content: `
-                        <div class="flex gap-2 mb-3 text-custom-cyan text-xl">
-                            <i class="ph ph-hard-drives"></i> <i class="ph ph-graph"></i> <i class="ph ph-code"></i>
+            {
+                id: 'hub-operations',
+                title: 'OPERATIONS HUB',
+                icon: 'ph-chart-line-up',
+                color: '#D8B4FE',
+                x: 2000, y: 2400,
+                content: `
+                    <div class="text-xs text-custom-primaryGlow mb-3 font-tech uppercase tracking-widest border-b border-custom-primaryGlow/20 pb-1">Core Functions</div>
+                    <ul class="node-list">
+                        <li>Business & Operations</li>
+                        <li>Finance Team</li>
+                        <li>Documentation & Compliance</li>
+                        <li>Sponsorship Team</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'hub-technical',
+                title: 'TECHNICAL DIVISION',
+                icon: 'ph-terminal-window',
+                color: '#06B6D4',
+                x: 2600, y: 2300,
+                content: `
+                    <div class="flex gap-2 mb-3 text-custom-cyan text-xl">
+                        <i class="ph ph-hard-drives"></i> <i class="ph ph-graph"></i> <i class="ph ph-code"></i>
+                    </div>
+                    <ul class="node-list mb-3">
+                        <li>Technical Team</li>
+                        <li>Testing Team</li>
+                        <li>Research Team</li>
+                        <li>Cyber Ops</li>
+                    </ul>
+                    <div class="mt-3 pt-3 border-t border-white/10 text-xs">
+                        <span class="text-custom-gray">Technical Lead:</span> <span class="text-white font-semibold">Arumugapandi</span>
+                    </div>
+                `
+            }
+        ];
+
+        // Leaf nodes — each belongs to a hub (hubId)
+        const leaves = [
+            // Leadership leaves
+            {
+                id: 'leaf-msme',
+                hubId: 'hub-leadership',
+                title: 'MSME REGISTRATION',
+                icon: 'ph-bank',
+                x: 1050, y: 2650,
+                content: `
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph-fill ph-seal-check text-2xl text-yellow-400"></i>
+                        <div class="text-[10px] uppercase font-tech leading-tight text-white">Govt of India<br>Registered</div>
+                    </div>
+                    <div class="text-xs space-y-1 bg-black/30 p-2 rounded border border-white/5">
+                        <div class="text-[10px] text-custom-gray">Reg Number:</div>
+                        <div class="font-mono text-yellow-400 font-bold">UDYAM-TN-03-0328657</div>
+                        <div class="flex justify-between mt-1 pt-1 border-t border-white/10">
+                            <span>Status: <span class="text-green-400">Active</span></span>
+                            <span>TN, CBE</span>
                         </div>
-                        <ul class="node-list mb-3">
-                            <li>Technical Team</li>
-                            <li>Testing Team</li>
-                            <li>Research Team</li>
-                            <li>Cybersecurity Operations</li>
-                        </ul>
-                        <div class="mt-3 pt-3 border-t border-white/10 text-xs">
-                            <span class="text-custom-gray">Technical Lead:</span> <span class="text-white font-semibold">Arumugapandi</span>
-                        </div>
-                    `
-                },
-                {
-                    id: 'node-3',
-                    title: 'BUSINESS & OPERATIONS',
-                    icon: 'ph-chart-line-up',
-                    content: `
-                        <div class="flex gap-2 mb-3 text-custom-primaryGlow text-xl">
-                            <i class="ph ph-briefcase"></i> <i class="ph ph-presentation-chart"></i> <i class="ph ph-tree-structure"></i>
-                        </div>
-                        <ul class="node-list">
-                            <li>Operations Team</li>
-                            <li>Finance Team</li>
-                            <li>Documentation & Compliance</li>
-                            <li>Sponsorship Team</li>
-                        </ul>
-                    `
-                },
-                {
-                    id: 'node-4',
-                    title: 'MARKETING & OUTREACH',
-                    icon: 'ph-megaphone',
-                    content: `
-                        <div class="flex gap-2 mb-3 text-pink-400 text-xl">
-                            <i class="ph ph-globe-hemisphere-west"></i> <i class="ph ph-share-network"></i>
-                        </div>
-                        <ul class="node-list mb-3">
-                            <li>Outreach Team</li>
-                            <li>Community Team</li>
-                        </ul>
-                        <div class="mt-3 pt-3 border-t border-white/10 text-xs space-y-1">
-                            <div><span class="text-white font-semibold">Priyan</span> <span class="text-custom-gray">- Digital Mktg</span></div>
-                            <div><span class="text-white font-semibold">Sashvini</span> <span class="text-custom-gray">- Digital Media</span></div>
-                        </div>
-                    `
-                },
-                {
-                    id: 'node-5',
-                    title: 'PARTNERSHIPS',
-                    icon: 'ph-handshake',
-                    content: `
-                        <ul class="node-list mb-3">
-                            <li class="node-highlight">Educational Institutions</li>
-                            <li class="node-highlight">Industry Partners</li>
-                            <li>Sponsors</li>
-                        </ul>
-                        <div class="mt-3 pt-3 border-t border-white/10 text-xs">
-                            <span class="text-custom-gray">Partner Relations Mgr:</span> <br><span class="text-white font-semibold">Pradeesh</span>
-                        </div>
-                    `
-                },
-                {
-                    id: 'node-6',
-                    title: 'INTERNSHIP PROGRAM',
-                    icon: 'ph-student',
-                    content: `
-                        <div class="inline-block px-2 py-1 bg-green-500/10 border border-green-500/30 text-green-400 text-[10px] rounded mb-3 font-tech uppercase tracking-widest">FREE Internship Program</div>
-                        <div class="grid grid-cols-2 gap-x-2 text-[10px] mb-4 text-custom-gray">
-                            <div>> Technical Interns</div>
-                            <div>> Testing Interns</div>
-                            <div>> Documentation</div>
-                            <div>> Operations</div>
-                            <div>> Marketing</div>
-                            <div>> Research</div>
-                        </div>
-                        <a href="apply.html" class="block w-full py-2 bg-custom-primary text-white text-center rounded text-xs font-tech font-bold uppercase tracking-widest hover:bg-purple-400 transition-colors">Apply Now</a>
-                    `
-                },
-                {
-                    id: 'node-7',
-                    title: 'BLACK CIPHER',
-                    icon: 'ph-target',
-                    content: `
-                        <div class="text-xs text-red-400 mb-2 font-tech uppercase tracking-widest flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span> Flagship Initiative
-                        </div>
-                        <div class="text-sm text-white font-bold mb-3 leading-tight">National Cyber Warfare Championship</div>
-                        <div class="flex flex-wrap gap-1 mb-2">
-                            <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-custom-gray">Competition Arena</span>
-                            <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-custom-gray">CTF</span>
-                            <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-custom-gray">Blue Team</span>
-                            <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-custom-gray">Red Team</span>
-                        </div>
-                    `
-                },
-                {
-                    id: 'node-8',
-                    title: 'MSME REGISTRATION',
-                    icon: 'ph-bank',
-                    content: `
-                        <div class="flex items-center gap-2 mb-3 text-custom-gold">
-                            <i class="ph-fill ph-seal-check text-2xl"></i>
-                            <div class="text-[10px] uppercase font-tech leading-tight text-white">Government of India<br>Registered Enterprise</div>
-                        </div>
-                        <div class="text-xs space-y-1 bg-black/30 p-2 rounded border border-white/5">
-                            <div class="text-[10px] text-custom-gray">Reg Number:</div>
-                            <div class="font-mono text-custom-gold font-bold">UDYAM-TN-03-0328657</div>
-                            <div class="flex justify-between mt-1 pt-1 border-t border-white/10">
-                                <span>Status: <span class="text-green-400">Active</span></span>
-                                <span>TN, CBE</span>
-                            </div>
-                        </div>
-                    `
-                },
-                {
-                    id: 'node-9',
-                    title: 'VISION 2030',
-                    icon: 'ph-rocket-launch',
-                    content: `
-                        <div class="text-xs text-custom-cyan mb-3 font-tech uppercase tracking-widest border-b border-custom-cyan/30 pb-1">Future Roadmap</div>
-                        <ul class="node-list text-xs">
-                            <li>Cybersecurity Education</li>
-                            <li>Research Labs</li>
-                            <li>National Competitions</li>
-                            <li>School Security Programs</li>
-                            <li>Industry Training</li>
-                            <li>Digital Innovation</li>
-                        </ul>
-                    `
-                }
-            ]
-        };
+                    </div>
+                `
+            },
+            {
+                id: 'leaf-vision',
+                hubId: 'hub-leadership',
+                title: 'VISION 2030',
+                icon: 'ph-rocket-launch',
+                x: 1400, y: 2750,
+                content: `
+                    <div class="text-xs text-custom-cyan mb-3 font-tech uppercase tracking-widest border-b border-custom-cyan/30 pb-1">Future Roadmap</div>
+                    <ul class="node-list text-xs">
+                        <li>Cybersecurity Education</li>
+                        <li>Research Labs</li>
+                        <li>National Competitions</li>
+                        <li>School Security Programs</li>
+                        <li>Industry Training</li>
+                    </ul>
+                `
+            },
+            // Operations leaves
+            {
+                id: 'leaf-partnerships',
+                hubId: 'hub-operations',
+                title: 'PARTNERSHIPS',
+                icon: 'ph-handshake',
+                x: 1750, y: 2750,
+                content: `
+                    <ul class="node-list mb-3">
+                        <li class="node-highlight">Educational Institutions</li>
+                        <li class="node-highlight">Industry Partners</li>
+                        <li>Sponsors</li>
+                    </ul>
+                    <div class="mt-3 pt-3 border-t border-white/10 text-xs">
+                        <span class="text-custom-gray">Partner Relations:</span><br>
+                        <span class="text-white font-semibold">Pradeesh</span>
+                    </div>
+                `
+            },
+            {
+                id: 'leaf-marketing',
+                hubId: 'hub-operations',
+                title: 'MARKETING & OUTREACH',
+                icon: 'ph-megaphone',
+                x: 2100, y: 2750,
+                content: `
+                    <ul class="node-list mb-3">
+                        <li>Outreach Team</li>
+                        <li>Community Team</li>
+                    </ul>
+                    <div class="mt-3 pt-3 border-t border-white/10 text-xs space-y-1">
+                        <div><span class="text-white font-semibold">Priyan</span> <span class="text-custom-gray">- Digital Mktg</span></div>
+                        <div><span class="text-white font-semibold">Sashvini</span> <span class="text-custom-gray">- Digital Media</span></div>
+                    </div>
+                `
+            },
+            // Technical leaves
+            {
+                id: 'leaf-internship',
+                hubId: 'hub-technical',
+                title: 'INTERNSHIP PROGRAM',
+                icon: 'ph-student',
+                x: 2450, y: 2750,
+                content: `
+                    <div class="inline-block px-2 py-1 bg-green-500/10 border border-green-500/30 text-green-400 text-[10px] rounded mb-3 font-tech uppercase tracking-widest">FREE Internship</div>
+                    <div class="grid grid-cols-2 gap-x-2 text-[10px] mb-4 text-custom-gray">
+                        <div>> Technical</div><div>> Testing</div>
+                        <div>> Documentation</div><div>> Operations</div>
+                        <div>> Marketing</div><div>> Research</div>
+                    </div>
+                    <a href="apply.html" class="block w-full py-2 bg-custom-primary text-white text-center rounded text-xs font-tech font-bold uppercase tracking-widest hover:bg-purple-400 transition-colors">Apply Now</a>
+                `
+            },
+            {
+                id: 'leaf-blackcipher',
+                hubId: 'hub-technical',
+                title: 'BLACK CIPHER',
+                icon: 'ph-target',
+                x: 2800, y: 2750,
+                content: `
+                    <div class="text-xs text-gray-400 mb-2 font-tech uppercase tracking-widest flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span> Concluded Initiative
+                    </div>
+                    <div class="text-sm text-white font-bold mb-3 leading-tight">National Cyber Warfare Championship</div>
+                    <div class="flex flex-wrap gap-1 mb-2">
+                        <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-gray-500">CTF</span>
+                        <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-gray-500">Blue Team</span>
+                        <span class="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] text-gray-500">Red Team</span>
+                        <span class="px-1.5 py-0.5 bg-red-500/10 border border-red-500/20 rounded text-[9px] text-gray-400 font-tech">CLOSED</span>
+                    </div>
+                `
+            }
+        ];
 
         const workspace = document.getElementById('map-workspace');
         const svgLines = document.getElementById('connection-lines');
-        
-        // Center position in the workspace
-        const centerX = 2000;
-        const centerY = 2000;
-        const radius = 600; // Distance of nodes from center
+
+        // Build a lookup for hub positions
+        const hubMap = {};
+        hubs.forEach(h => { hubMap[h.id] = h; });
+
+        function bezier(x1, y1, x2, y2, vertical = true) {
+            const mx = (x1 + x2) / 2;
+            const my = (y1 + y2) / 2;
+            if (vertical) {
+                // Vertical-dominant: control points bow outward horizontally
+                return `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+            } else {
+                return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+            }
+        }
 
         function renderEcosystem() {
-            // Render Center Node
-            const centerHtml = `
-                <div class="node center-node" id="${ecosystemData.center.id}" style="left: ${centerX}px; top: ${centerY}px;">
-                    <div class="glass-panel">
-                        <div class="node-title"><i class="ph-bold ${ecosystemData.center.icon}"></i> ${ecosystemData.center.title}</div>
-                        <div class="node-content">${ecosystemData.center.content}</div>
-                    </div>
-                </div>
-            `;
-            workspace.insertAdjacentHTML('beforeend', centerHtml);
-
-            // Render Branches
-            const totalNodes = ecosystemData.nodes.length;
             let svgContent = '';
 
-            ecosystemData.nodes.forEach((node, index) => {
-                // Calculate position on a circle
-                const angle = (index / totalNodes) * (2 * Math.PI) - (Math.PI / 2); // Start at top
-                const nodeX = centerX + radius * Math.cos(angle);
-                const nodeY = centerY + radius * Math.sin(angle);
-
-                // Add HTML Node
-                const nodeHtml = `
-                    <div class="node" id="${node.id}" style="left: ${nodeX}px; top: ${nodeY}px;">
-                        <div class="glass-panel">
-                            <div class="node-title"><i class="ph-bold ${node.icon}"></i> ${node.title}</div>
-                            <div class="node-content">${node.content}</div>
+            // === CENTER NODE ===
+            workspace.insertAdjacentHTML('beforeend', `
+                <div class="node center-node" id="center" style="left:${CX}px; top:${CY}px;">
+                    <div class="glass-panel">
+                        <div class="node-title"><i class="ph-bold ph-shield-check"></i> NULLGRIDS LABS</div>
+                        <div class="node-content">
+                            <div class="text-sm text-custom-primaryGlow italic mb-4 font-tech">Where Protection and Knowledge Comes Together</div>
+                            <div class="inline-block px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs rounded mb-4 font-tech uppercase">MSME Registered Enterprise</div>
+                            <div class="text-left text-xs space-y-2 border-t border-white/10 pt-3">
+                                <div class="flex justify-between"><span class="text-custom-gray">Registration:</span> <span class="font-mono text-white">UDYAM-TN-03-0328657</span></div>
+                                <div class="flex justify-between"><span class="text-custom-gray">Founder:</span> <span class="font-bold text-white">Syed Raihaan</span></div>
+                            </div>
                         </div>
                     </div>
-                `;
-                workspace.insertAdjacentHTML('beforeend', nodeHtml);
+                </div>
+            `);
 
-                // Add SVG Line
-                svgContent += `<line x1="${centerX}" y1="${centerY}" x2="${nodeX}" y2="${nodeY}" class="connection-line" id="line-${node.id}" />`;
+            // === HUB NODES + center→hub connections ===
+            hubs.forEach(hub => {
+                // Bezier from center to hub (downward curve)
+                svgContent += `<path d="${bezier(CX, CY, hub.x, hub.y)}" class="connection-line glow" id="line-${hub.id}" style="stroke:${hub.color}; stroke-opacity:0.7; stroke-width:2.5;"/>`;
+
+                workspace.insertAdjacentHTML('beforeend', `
+                    <div class="node" id="${hub.id}" style="left:${hub.x}px; top:${hub.y}px;">
+                        <div class="glass-panel" style="border-color: ${hub.color}33; box-shadow: 0 0 20px ${hub.color}22;">
+                            <div class="node-title" style="color:${hub.color};"><i class="ph-bold ${hub.icon}"></i> ${hub.title}</div>
+                            <div class="node-content">${hub.content}</div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // === LEAF NODES + hub→leaf connections ===
+            leaves.forEach(leaf => {
+                const hub = hubMap[leaf.hubId];
+                // Bezier from hub to leaf (shorter downward curve)
+                svgContent += `<path d="${bezier(hub.x, hub.y, leaf.x, leaf.y)}" class="connection-line" id="line-${leaf.id}" style="stroke:rgba(168,85,247,0.3); stroke-dasharray:4,6;"/>`;
+
+                workspace.insertAdjacentHTML('beforeend', `
+                    <div class="node" id="${leaf.id}" style="left:${leaf.x}px; top:${leaf.y}px;">
+                        <div class="glass-panel" style="min-width:220px;">
+                            <div class="node-title"><i class="ph-bold ${leaf.icon}"></i> ${leaf.title}</div>
+                            <div class="node-content">${leaf.content}</div>
+                        </div>
+                    </div>
+                `);
             });
 
             svgLines.innerHTML = svgContent;
 
-            // Add interactivity
+            // Hover interactivity
             document.querySelectorAll('.node').forEach(el => {
                 el.addEventListener('mouseenter', () => {
                     const id = el.id;
-                    if(id !== 'center') {
-                        const line = document.getElementById('line-' + id);
-                        if(line) line.classList.add('glow');
+                    if (id === 'center') {
+                        document.querySelectorAll('.connection-line').forEach(l => l.style.strokeOpacity = '1');
                     } else {
-                        document.querySelectorAll('.connection-line').forEach(l => l.classList.add('glow'));
+                        const line = document.getElementById('line-' + id);
+                        if (line) { line.style.strokeOpacity = '1'; line.style.filter = 'drop-shadow(0 0 8px rgba(168,85,247,0.8))'; }
                     }
                 });
-                
                 el.addEventListener('mouseleave', () => {
-                    document.querySelectorAll('.connection-line').forEach(l => l.classList.remove('glow'));
+                    document.querySelectorAll('.connection-line').forEach(l => { l.style.strokeOpacity = ''; l.style.filter = ''; });
                 });
             });
         }
 
         renderEcosystem();
+
 
         // Pan and Zoom Logic
         const container = document.getElementById('map-container');

@@ -213,33 +213,65 @@
             <p class="text-custom-gray font-tech tracking-wider text-lg">APPLICATION FORM // CLASSIFIED INTAKE</p>
         </div>
 
-        <!-- Main Form Container (Now Closed) -->
-        <div id="form-container" class="glass-panel p-10 text-center relative overflow-hidden">
+        <!-- Main Container -->
+        <div id="form-container" class="glass-panel p-8 md:p-10 relative overflow-hidden">
             <!-- Decorative line -->
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-custom-primary to-purple-600"></div>
 
-            <div class="w-20 h-20 bg-custom-primary/10 border border-custom-primary/30 rounded-full flex items-center justify-center text-custom-primary mx-auto mb-6 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
-                <i class="ph-bold ph-lock-key text-4xl"></i>
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-custom-primary/10 border border-custom-primary/30 rounded-full flex items-center justify-center text-custom-primary mx-auto mb-4 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+                    <i class="ph-bold ph-rocket-launch text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-tech font-bold text-white tracking-widest uppercase mb-2">Build The Future of Cybersecurity</h2>
+                <p class="text-custom-gray max-w-lg mx-auto text-sm">
+                    Join a team passionate about innovation, research, and practical security. We focus on practical learning through real-world projects, technical research, and mentorship.
+                </p>
             </div>
-            
-            <h2 class="text-3xl font-tech font-bold text-white tracking-widest mb-4 uppercase">INTAKE CLOSED</h2>
-            <p class="text-custom-gray max-w-lg mx-auto mb-8 text-lg">
-                The current internship recruitment window is temporarily closed. Thank you for your interest in joining the NULLGRIDS ecosystem.
-            </p>
-            
-            <div class="p-6 border border-custom-primary/20 bg-black/30 rounded-lg mb-8 max-w-md mx-auto">
-                <h3 class="text-white font-tech font-bold tracking-widest uppercase mb-2">Have Questions?</h3>
-                <p class="text-sm text-custom-gray mb-6">For general queries or to express interest in future opportunities, please reach out to our communications division directly via email.</p>
+
+            <!-- Opportunities Grid -->
+            <div class="mb-8 border-t border-b border-custom-primary/20 py-6">
+                <h3 class="text-sm font-tech font-bold text-custom-primaryGlow uppercase tracking-widest mb-4 text-center">OPEN ROLES &amp; INTERNSHIPS</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-tech">
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-desktop text-custom-primary"></i> SOC Analyst Intern</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-magnifying-glass text-custom-primary"></i> DFIR Intern</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-eye text-custom-primary"></i> Threat Intel Intern</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-bug text-custom-primary"></i> Malware Analysis Intern</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-radar text-custom-primary"></i> Detection Eng Intern</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-shield-check text-custom-primary"></i> Web Security Researcher</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-code text-custom-primary"></i> Full Stack Developer</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-article text-custom-primary"></i> Tech Content Writer</div>
+                    <div class="p-2.5 bg-black/40 border border-custom-primary/20 rounded text-white flex items-center gap-2"><i class="ph-bold ph-palette text-custom-primary"></i> Graphic Designer</div>
+                </div>
+            </div>
+
+            <!-- Hiring Steps -->
+            <div class="mb-8">
+                <h3 class="text-sm font-tech font-bold text-custom-primaryGlow uppercase tracking-widest mb-4 text-center">5-STEP HIRING PROCESS</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-[11px] font-tech">
+                    <div class="p-2 bg-black/30 border-l-2 border-custom-primary rounded">1. Application</div>
+                    <div class="p-2 bg-black/30 border-l-2 border-custom-primary rounded">2. Screening</div>
+                    <div class="p-2 bg-black/30 border-l-2 border-custom-primary rounded">3. Assessment</div>
+                    <div class="p-2 bg-black/30 border-l-2 border-custom-primary rounded">4. Interview</div>
+                    <div class="p-2 bg-black/30 border-l-2 border-custom-primary rounded">5. Onboarding</div>
+                </div>
+            </div>
+
+            <!-- Application Email CTA -->
+            <div class="p-6 border border-custom-primary/30 bg-black/40 rounded-lg text-center max-w-md mx-auto mb-6">
+                <h3 class="text-white font-tech font-bold tracking-widest uppercase mb-2">Ready To Apply?</h3>
+                <p class="text-xs text-custom-gray mb-4">Send your resume, portfolio/GitHub, and target role directly to our recruitment team.</p>
                 
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nullgridslabs@gmail.com" target="_blank" class="cyber-button flex justify-center items-center gap-2">
-                    <span>Email Headquarters</span>
-                    <i class="ph-bold ph-envelope-simple text-xl"></i>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nullgridslabs@gmail.com&su=Candidacy%20Application%20-%20NULLGRIDS%20LABS" target="_blank" class="cyber-button flex justify-center items-center gap-2">
+                    <span>Submit Application Email</span>
+                    <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
                 </a>
             </div>
 
-            <a href="index.html" class="inline-flex items-center gap-2 text-custom-primary hover:text-white font-tech uppercase tracking-widest transition-colors border-b border-transparent hover:border-white pb-1">
-                <i class="ph-bold ph-arrow-left"></i> Return to Headquarters
-            </a>
+            <div class="text-center">
+                <a href="index.html" class="inline-flex items-center gap-2 text-custom-primary hover:text-white font-tech uppercase tracking-widest transition-colors border-b border-transparent hover:border-white pb-1 text-xs">
+                    <i class="ph-bold ph-arrow-left"></i> Return to Headquarters
+                </a>
+            </div>
         </div>
     </div>
 </body>
